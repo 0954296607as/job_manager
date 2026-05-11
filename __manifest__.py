@@ -10,6 +10,8 @@
     "category": "Human Resources",
     "depends": ["base"],
     "data": [
+        "security/ir.model.access.csv",
+        "views/search_area_views.xml",
     ],
     "installable": True,
     "application": True,
