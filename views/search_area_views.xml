@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Kanban View -->
+    <record id="view_job_search_area_kanban" model="ir.ui.view">
+        <field name="name">job.search.area.kanban</field>
+        <field name="model">job.search.area</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="o_kanban_record_title">
+                                <strong>
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+
+                            <div class="mt8 text-muted">
+                                <field name="description"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_job_search_area_list" model="ir.ui.view">
+        <field name="name">job.search.area.list</field>
+        <field name="model">job.search.area</field>
+        <field name="arch" type="xml">
+            <list string="Search Areas">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_job_search_area_form" model="ir.ui.view">
+        <field name="name">job.search.area.form</field>
+        <field name="model">job.search.area</field>
+        <field name="arch" type="xml">
+            <form string="Search Area">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="active"/>
+                        <field name="sequence"/>
+                        <field name="color" widget="color_picker"/>
+                    </group>
+
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_job_search_area" model="ir.actions.act_window">
+        <field name="name">Search Areas</field>
+        <field name="res_model">job.search.area</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <!-- Main Menu -->
+    <menuitem id="menu_job_search_root"
+              name="Job Search"
+              sequence="10"/>
+
+    <!-- Search Areas Menu -->
+    <menuitem id="menu_job_search_area"
+              name="Search Areas"
+              parent="menu_job_search_root"
+              action="action_job_search_area"
+              sequence="10"/>
+
+</odoo>
