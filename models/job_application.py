@@ -16,6 +16,44 @@ STATUS_CATEGORY = [
     (STATUS_NOT_SUITABLE, _("Not Suitable")),
 ]
 
+JOB_SOURCE_INDEED = "indeed"
+JOB_SOURCE_STEP_STONE = "step_stone"
+JOB_SOURCE_LINKED_IN = "linked_in"
+JOB_SOURCE_XING = "xing"
+JOB_SOURCE_JOB_MESSE = "job_messe"
+JOB_SOURCE_JOB_CENTER = "job_center"
+JOB_SOURCE_JOB_AGENTUR = "job_agentur"
+JOB_SOURCE_OTHER = "other"
+
+JOB_SOURCES = [
+    (JOB_SOURCE_INDEED, "Indeed"),
+    (JOB_SOURCE_STEP_STONE, "StepStone"),
+    (JOB_SOURCE_LINKED_IN, "LinkedIn"),
+    (JOB_SOURCE_XING, "XING"),
+    (JOB_SOURCE_JOB_MESSE, "Job Messe"),
+    (JOB_SOURCE_JOB_CENTER, "Jobzenter"),
+    (JOB_SOURCE_JOB_AGENTUR, "Arbeitsagentur"),
+    (JOB_SOURCE_OTHER, _("Other")),
+]
+
+APPLICATION_PROCESS_INDEED = "indeed"
+APPLICATION_PROCESS_STEP_STONE = "step_stone"
+APPLICATION_PROCESS_LINKED_IN = "linked_in"
+APPLICATION_PROCESS_XING = "xing"
+APPLICATION_PROCESS_WEB = "web"
+APPLICATION_PROCESS_JOB_AGENTUR = "job_agentur"
+APPLICATION_PROCESS_OTHER = "other"
+
+APPLICATION_PROCESSES = [
+    (APPLICATION_PROCESS_INDEED, "Indeed"),
+    (APPLICATION_PROCESS_STEP_STONE, "StepStone"),
+    (APPLICATION_PROCESS_LINKED_IN, "LinkedIn"),
+    (APPLICATION_PROCESS_XING, "XING"),
+    (APPLICATION_PROCESS_WEB, "Web"),
+    (APPLICATION_PROCESS_JOB_AGENTUR, "Arbeitsagentur"),
+    (APPLICATION_PROCESS_OTHER, _("Other"))
+]
+
 
 class JobApplication(models.Model):
     _name = "job.application"
@@ -51,12 +89,18 @@ class JobApplication(models.Model):
         required=True
     )
 
-    source = fields.Char(
-        string=_("Source")
+    job_source = fields.Selection(
+        selection=JOB_SOURCES,
+        string=_("Job source"),
+        default=JOB_SOURCE_OTHER,
+        required=True
     )
 
-    application_way = fields.Char(
-        string=_("Application Way")
+    application_process = fields.Selection(
+        selection=APPLICATION_PROCESSES,
+        string=_("Application Process"),
+        default=APPLICATION_PROCESS_OTHER,
+        required=True
     )
 
     status = fields.Selection(

@@ -12,12 +12,12 @@
                 <field name="company_name" invisible="not company_name" optional="show"/>
                 <field name="contact_person" invisible="not partner_id" optional="show"/>
                 <field name="position" optional="show"/>
-                <field name="source" optional="show"/>
-                <field name="application_way" optional="show"/>
+                <field name="job_source" optional="show"/>
+                <field name="application_process" optional="show"/>
                 <field name="status" optional="show"/>
                 <field name="expiration_date" optional="show"/>
                 <field name="notes" optional="show"/>
-                <field name="search_area_id" optional="show"/>
+                <field name="search_area_id" optional="hide"/>
             </list>
         </field>
     </record>
@@ -40,8 +40,8 @@
                         </group>
 
                         <group>
-                            <field name="source"/>
-                            <field name="application_way"/>
+                            <field name="job_source"/>
+                            <field name="application_process"/>
                             <field name="status"/>
                             <field name="expiration_date"/>
                         </group>
@@ -63,7 +63,7 @@
             <search string="Search Applications">
                 <field name="company_name"/>
                 <field name="position"/>
-                <field name="source"/>
+                <field name="job_source"/>
                 <field name="status"/>
                 <field name="search_area_id"/>
 
