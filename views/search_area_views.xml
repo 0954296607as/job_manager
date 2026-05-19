@@ -22,7 +22,7 @@
                                 </strong>
                             </div>
 
-                            <div class="mt8 text-muted">
+                            <div class="mt-8 text-muted">
                                 <field name="description"/>
                             </div>
 
