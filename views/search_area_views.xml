@@ -10,9 +10,12 @@
                 <field name="name"/>
                 <field name="description"/>
                 <field name="color"/>
+                <field name="application_count"/>
+
                 <templates>
                     <t t-name="card">
-                        <div class="oe_kanban_global_click o_kanban_record">
+                        <div class="o_kanban_record">
+
                             <div class="o_kanban_record_title">
                                 <strong>
                                     <field name="name"/>
@@ -21,6 +24,21 @@
 
                             <div class="mt8 text-muted">
                                 <field name="description"/>
+                            </div>
+
+                            <div class="mt-8">
+                                <span>
+                                    Applications:
+                                    <field name="application_count"/>
+                                </span>
+                            </div>
+
+                            <div class="mt-8">
+                                <button name="action_open_applications"
+                                        type="object"
+                                        class="btn btn-primary">
+                                    Open Applications
+                                </button>
                             </div>
                         </div>
                     </t>

@@ -12,6 +12,7 @@
     "data": [
         "security/ir.model.access.csv",
         "views/search_area_views.xml",
+        "views/job_application_views.xml",
     ],
     "installable": True,
     "application": True,
