@@ -124,3 +124,9 @@ class JobApplication(models.Model):
         required=True,
         ondelete="cascade"
     )
+
+    message_ids = fields.One2many(
+        comodel_name="job.application.message",
+        inverse_name="application_id",
+        string="Messages"
+    )

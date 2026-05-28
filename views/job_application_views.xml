@@ -18,6 +18,7 @@
                 <field name="expiration_date" optional="show"/>
                 <field name="notes" optional="show"/>
                 <field name="search_area_id" optional="hide"/>
+                <field name="message_ids" optional="show"/>
             </list>
         </field>
     </record>
@@ -49,6 +50,7 @@
 
                     <group>
                         <field name="notes"/>
+                        <field name="message_ids" optional="show"/>
                     </group>
                 </sheet>
             </form>
